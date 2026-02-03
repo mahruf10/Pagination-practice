@@ -16,3 +16,24 @@ nav.header a{
 nav.header a:hover{
     color: orange;
 }
+@media (max-width: 576px) {
+    .header {
+        padding-left: 10px;
+        padding-right: 10px;
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav.header {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    nav.header a {
+        margin-left: 10px;
+        margin-right: 10px;
+        font-size: 14px;
+        display: inline-block;
+    }
+}

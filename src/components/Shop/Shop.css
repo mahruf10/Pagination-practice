@@ -7,11 +7,29 @@
 .products-container {
     margin: 50px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns:repeat(1, 1fr);
     gap: 45px;
 }
+
+@media (min-width: 768px) {
+    .products-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 .proceed-link{
     text-decoration: none;
+}
+.pagination{
+    text-align: center;
+    margin-bottom: 10px;
+}
+.pagination .selected{
+ background-color: #FF9900;
+}
+.pagination button{
+  margin-right: 10px;
+
 }
 .btn-proceed {
     background: #FF9900;

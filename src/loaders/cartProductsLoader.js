@@ -1,12 +1,20 @@
 import { getShoppingCart } from "../utilities/fakedb";
 
 const cartProductsLoader = async () => {
-    const loadedProducts = await fetch('http://localhost:5000/products');
+     // if cart data is in database, you have to use async await
+    const storedCart = getShoppingCart();
+    const storedIds=Object.keys(storedCart)
+    console.log({storedCart})
+    const loadedProducts = await fetch('http://localhost:5000/byproductsIds',{
+        method:'POST',
+        headers:{
+            'content-type':'application/json'
+        },
+        body:JSON.stringify(storedIds)
+    });
     const products = await loadedProducts.json();
 
-    // if cart data is in database, you have to use async await
-    const storedCart = getShoppingCart();
-
+   
     const savedCart = [];
 
     for (const id in storedCart) {
